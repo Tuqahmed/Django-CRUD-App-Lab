@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Actor Details</h1>
+
+    <p>Name: {{actor.first_name}} {{actor.last_name}}</p>
+    <p>Movie: {{actor.movie}}</p>
+
+    <a href="/actors/{{actor.id}}/edit">Edit Actor</a>
+
+    <form action="/actors/{{actor.id}}/delete/" method='post'>
+        {% csrf_token %}
+        <button>Delete Actor</button>
+    </form>
+
+{% endblock content %}

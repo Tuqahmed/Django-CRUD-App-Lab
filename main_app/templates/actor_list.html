@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Actor List</h1>
+
+    {% for one_actor in actors %}
+        <p>{{one_actor.first_name}}</p>
+        <a href="/actors/{{one_actor.id}}">See Details</a> 
+    {% endfor %}
+
+{% endblock content %}
